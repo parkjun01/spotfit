@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>스팟핏 (SpotFit)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 모바일 웹앱 환경 설정 */
+        body {
+            background-color: #f3f4f6;
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, Roboto, "Noto Sans KR", "Segoe UI", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* 스크롤바 숨기기 (모바일 앱 느낌) */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981', // Emerald 500
+                        primary_dark: '#059669', // Emerald 600
+                        secondary: '#F59E0B', // Amber 500
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex justify-center h-screen w-full">
+
+    <!-- 앱 컨테이너 (모바일 화면 제어) -->
+    <div class="w-full max-w-md h-full bg-white relative shadow-2xl flex flex-col overflow-hidden">
+        
+        <!-- === 화면 컨텐츠 영역 === -->
+        <main class="flex-1 overflow-y-auto no-scrollbar pb-16 bg-gray-50">
+            
+            <!-- 1. 홈(메인) 화면 -->
+            <div id="home-view" class="view-section animate-fade-in">
+                <!-- 상단 헤더 -->
+                <header class="bg-white px-5 py-4 flex justify-between items-center sticky top-0 z-10 shadow-sm">
+                    <h1 class="text-2xl font-bold text-primary italic tracking-tight"><i class="fa-solid fa-bolt mr-1"></i>SpotFit</h1>
+                    <div class="flex gap-4 items-center">
+                        <button class="text-gray-500 hover:text-gray-800"><i class="fa-solid fa-magnifying-glass text-xl"></i></button>
+                        <button class="text-gray-500 hover:text-gray-800 relative">
+                            <i class="fa-regular fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -right-1 bg-red-500 w-2.5 h-2.5 rounded-full border-2 border-white"></span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- 위치 기반 알림바 -->
+                <div class="bg-primary/10 text-primary_dark px-5 py-2 text-sm flex items-center justify-between font-medium">
+                    <span><i class="fa-solid fa-location-dot mr-1"></i> 서울시 강남구 삼성동 (1km 이내)</span>
+                    <button><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                </div>
+
+                <!-- 운동 종목 아이콘 (가로 스크롤) -->
+                <section class="bg-white py-5 px-2 mb-2">
+                    <div class="flex overflow-x-auto no-scrollbar px-3 gap-4">
+                        <!-- 종목 아이템들 -->
+                        <div class="flex flex-col items-center gap-1 min-w-[60px]">
+                            <div class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 text-2xl shadow-sm border border-gray-200">
+                                <i class="fa-solid fa-person-running"></i>
+                            </div>
+                            <span class="text-xs font-medium text-gray-700">러닝</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1 min-w-[60px]">
+                            <div class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 text-2xl shadow-sm border border-gray-200">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+                            <span class="text-xs font-medium text-gray-700">헬스</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1 min-w-[60px]">
+                            <div class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 text-2xl shadow-sm border border-gray-200">
+                                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="15" cy="9" r="6"/>
+                                    <path d="M10.75 13.25l-7.5 7.5a2.12 2.12 0 003 3l7.5-7.5"/>
+                                    <path d="M12 12l2 2"/>
+                                    <path d="M11 9h8M12 6h6M13 12h4M16 4v10M13 5v8M19 6v6"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-medium text-gray-700">테니스</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1 min-w-[60px]">
+                            <div class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 text-2xl shadow-sm border border-gray-200">
+                                <i class="fa-solid fa-volleyball"></i>
+                            </div>
+                            <span class="text-xs font-medium text-gray-700">배구</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1 min-w-[60px]">
+                            <div class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 text-2xl shadow-sm border border-gray-200">
+                                <i class="fa-solid fa-futbol"></i>
+                            </div>
+                            <span class="text-xs font-medium text-gray-700">축구</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1 min-w-[60px]">
+                            <div class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 text-2xl shadow-sm border border-gray-200">
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            <span class="text-xs font-medium text-gray-700">더보기</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 추천 스팟 (매칭) 리스트 -->
+                <section class="px-5 py-4">
+                    <div class="flex justify-between items-end mb-4">
+                        <h2 class="text-lg font-bold text-gray-900">맞춤형 추천 스팟 🔥</h2>
+                        <span class="text-xs text-gray-500 flex items-center"><i class="fa-solid fa-filter mr-1"></i>필터</span>
+                    </div>
+
+                    <div class="flex flex-col gap-4">
+                        <!-- 스팟 카드 1 -->
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 active:bg-gray-50 transition">
+                            <div class="flex justify-between items-start mb-2">
+                                <div class="bg-blue-100 text-blue-600 text-xs px-2 py-1 rounded font-bold">러닝</div>
+                                <div class="text-xs font-bold text-gray-500 bg-gray-100 px-2 py-1 rounded-full"><i class="fa-regular fa-clock mr-1"></i>오늘 19:30 시작</div>
+                            </div>
+                            <h3 class="font-bold text-gray-800 text-lg mb-1">퇴근 후 한강 러닝 5km 뛰실 분!</h3>
+                            <p class="text-sm text-gray-500 mb-3"><i class="fa-solid fa-location-dot mr-1"></i>반포 한강공원 미니스톱 앞</p>
+                            
+                            <div class="flex flex-wrap gap-1 mb-4">
+                                <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">#초보환영</span>
+                                <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">#페이스_자유</span>
+                                <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">#러닝화필수</span>
+                            </div>
+
+                            <div class="flex justify-between items-center border-t border-gray-50 pt-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs overflow-hidden">
+                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="host" class="w-full h-full">
+                                    </div>
+                                    <span class="text-xs font-medium text-gray-700">런린이탈출</span>
+                                    <span class="text-[10px] text-primary font-bold bg-primary/10 px-1 rounded">매너 98점</span>
+                                </div>
+                                <div class="text-sm font-bold">
+                                    <span class="text-primary">3</span> <span class="text-gray-400">/ 5명</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 스팟 카드 2 -->
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 active:bg-gray-50 transition">
+                            <div class="flex justify-between items-start mb-2">
+                                <div class="bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded font-bold">테니스</div>
+                                <div class="text-xs font-bold text-gray-500 bg-gray-100 px-2 py-1 rounded-full"><i class="fa-regular fa-clock mr-1"></i>내일 07:00 시작</div>
+                            </div>
+                            <h3 class="font-bold text-gray-800 text-lg mb-1">아침 테니스 랠리 하실분 (코트보유)</h3>
+                            <p class="text-sm text-gray-500 mb-3"><i class="fa-solid fa-location-dot mr-1"></i>강남구민체육관 테니스장</p>
+                            
+                            <div class="flex flex-wrap gap-1 mb-4">
+                                <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">#NTRP_2.5이상</span>
+                                <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">#볼제공</span>
+                            </div>
+
+                            <div class="flex justify-between items-center border-t border-gray-50 pt-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs overflow-hidden border border-secondary">
+                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka" alt="host" class="w-full h-full">
+                                    </div>
+                                    <span class="text-xs font-medium text-gray-700">페더러가되고파</span>
+                                    <span class="text-[10px] text-secondary font-bold border border-secondary px-1 rounded"><i class="fa-solid fa-crown mr-1"></i>PRO</span>
+                                </div>
+                                <div class="text-sm font-bold">
+                                    <span class="text-primary">1</span> <span class="text-gray-400">/ 2명</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 플로팅 액션 버튼 (스팟 생성) -->
+                <button class="absolute bottom-20 right-5 w-14 h-14 bg-primary text-white rounded-full shadow-lg shadow-primary/40 flex items-center justify-center text-2xl hover:bg-primary_dark transition-transform active:scale-95">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <!-- 2. 내 정보 (프로필) 화면 -->
+            <div id="profile-view" class="view-section hidden animate-fade-in pb-10">
+                <header class="bg-white px-5 py-4 sticky top-0 z-10 shadow-sm">
+                    <h1 class="text-xl font-bold text-gray-800 text-center">내 정보</h1>
+                    <button class="absolute right-5 top-5 text-gray-500"><i class="fa-solid fa-gear text-lg"></i></button>
+                </header>
+
+                <!-- 프로필 요약 카드 -->
+                <section class="bg-white px-5 py-6 mb-2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="relative">
+                            <div class="w-20 h-20 rounded-full bg-gray-200 border-2 border-primary overflow-hidden">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Kim" alt="Profile" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute bottom-0 right-0 bg-white border border-gray-200 rounded-full w-6 h-6 flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-camera text-xs text-gray-500"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h2 class="text-xl font-bold text-gray-800">운동중독자</h2>
+                                <span class="bg-gradient-to-r from-secondary to-yellow-400 text-white text-[10px] px-1.5 py-0.5 rounded-sm font-bold shadow-sm"><i class="fa-solid fa-crown mr-1"></i>PRO</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-1"><i class="fa-solid fa-location-dot mr-1"></i>서울시 강남구</p>
+                            <div class="flex gap-1">
+                                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full border border-gray-200">#러닝</span>
+                                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full border border-gray-200">#웨이트</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 매너 점수 -->
+                    <div class="bg-gray-50 rounded-xl p-4 border border-gray-100 mt-5">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-bold text-gray-700 flex items-center"><i class="fa-regular fa-face-smile text-primary mr-2 text-lg"></i>매너 점수</span>
+                            <span class="text-lg font-bold text-primary">95<span class="text-sm text-gray-400">/100</span></span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mb-2 overflow-hidden">
+                            <div class="bg-gradient-to-r from-green-400 to-primary h-2.5 rounded-full" style="width: 95%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 text-center mt-2">최근 10번의 스팟에서 모두 <strong class="text-primary">"친절해요"</strong> 평가를 받았어요!</p>
+                    </div>
+                </section>
+
+                <!-- 활동 통계 및 뱃지 -->
+                <section class="bg-white px-5 py-5 mb-2">
+                    <h3 class="font-bold text-gray-800 mb-4 text-base">나의 스팟핏 기록</h3>
+                    <div class="flex gap-4 text-center mb-6">
+                        <div class="flex-1 bg-gray-50 rounded-lg p-3">
+                            <div class="text-gray-500 text-xs mb-1">참여 완료</div>
+                            <div class="text-xl font-bold text-gray-800">12<span class="text-sm font-normal">회</span></div>
+                        </div>
+                        <div class="flex-1 bg-gray-50 rounded-lg p-3">
+                            <div class="text-gray-500 text-xs mb-1">스팟 생성</div>
+                            <div class="text-xl font-bold text-gray-800">3<span class="text-sm font-normal">회</span></div>
+                        </div>
+                        <div class="flex-1 bg-red-50 rounded-lg p-3 border border-red-100">
+                            <div class="text-red-500 text-xs mb-1">노쇼</div>
+                            <div class="text-xl font-bold text-red-600">0<span class="text-sm font-normal">회</span></div>
+                        </div>
+                    </div>
+
+                    <!-- 획득 뱃지 (게이미피케이션) -->
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-gray-800 text-base">획득 뱃지 <span class="text-primary ml-1">4</span></h3>
+                        <a href="#" class="text-xs text-gray-400">전체보기 <i class="fa-solid fa-chevron-right"></i></a>
+                    </div>
+                    <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+                        <div class="flex flex-col items-center min-w-[70px]">
+                            <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center text-xl text-yellow-500 mb-1 border-2 border-yellow-200">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <span class="text-[10px] text-gray-600 text-center">우리동네<br>전설</span>
+                        </div>
+                        <div class="flex flex-col items-center min-w-[70px]">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-xl text-blue-500 mb-1 border-2 border-blue-200">
+                                <i class="fa-solid fa-shoe-prints"></i>
+                            </div>
+                            <span class="text-[10px] text-gray-600 text-center">러닝 10km<br>완주</span>
+                        </div>
+                        <div class="flex flex-col items-center min-w-[70px]">
+                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-xl text-green-500 mb-1 border-2 border-green-200">
+                                <i class="fa-regular fa-handshake"></i>
+                            </div>
+                            <span class="text-[10px] text-gray-600 text-center">최고의<br>파트너</span>
+                        </div>
+                        <div class="flex flex-col items-center min-w-[70px] opacity-50 grayscale">
+                            <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-xl text-gray-400 mb-1">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <span class="text-[10px] text-gray-400 text-center">호스트<br>10회 달성</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 프리미엄 구독 배너 (수익모델) -->
+                <section class="px-5 py-2">
+                    <div class="bg-gradient-to-r from-gray-900 to-gray-800 rounded-xl p-4 flex justify-between items-center text-white shadow-lg">
+                        <div>
+                            <h4 class="font-bold flex items-center mb-1"><i class="fa-solid fa-crown text-secondary mr-2"></i>SpotFit PRO 구독중</h4>
+                            <p class="text-xs text-gray-300">상세 필터 및 매칭 우대 혜택 적용중</p>
+                        </div>
+                        <button class="bg-white/20 hover:bg-white/30 text-white text-xs px-3 py-1.5 rounded-lg transition">관리</button>
+                    </div>
+                </section>
+
+                <!-- 메뉴 리스트 -->
+                <section class="bg-white mt-2">
+                    <ul>
+                        <li class="border-b border-gray-50">
+                            <a href="#" class="flex justify-between items-center px-5 py-4 text-gray-700 active:bg-gray-50">
+                                <span><i class="fa-regular fa-calendar-check w-6 text-center text-gray-400 mr-2"></i> 참여 예정 스팟</span>
+                                <i class="fa-solid fa-chevron-right text-xs text-gray-300"></i>
+                            </a>
+                        </li>
+                        <li class="border-b border-gray-50">
+                            <a href="#" class="flex justify-between items-center px-5 py-4 text-gray-700 active:bg-gray-50">
+                                <span><i class="fa-regular fa-heart w-6 text-center text-gray-400 mr-2"></i> 찜한 스팟</span>
+                                <i class="fa-solid fa-chevron-right text-xs text-gray-300"></i>
+                            </a>
+                        </li>
+                        <li class="border-b border-gray-50">
+                            <a href="#" class="flex justify-between items-center px-5 py-4 text-gray-700 active:bg-gray-50">
+                                <span><i class="fa-regular fa-star w-6 text-center text-gray-400 mr-2"></i> 내가 받은 평가 확인</span>
+                                <i class="fa-solid fa-chevron-right text-xs text-gray-300"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex justify-between items-center px-5 py-4 text-gray-700 active:bg-gray-50">
+                                <span><i class="fa-regular fa-circle-question w-6 text-center text-gray-400 mr-2"></i> 고객 센터 / 신고 내역</span>
+                                <i class="fa-solid fa-chevron-right text-xs text-gray-300"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+                <div class="text-center py-6">
+                     <button class="text-xs text-gray-400 underline">로그아웃</button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- === 공통 하단 네비게이션 바 === -->
+        <nav class="bg-white border-t border-gray-200 absolute bottom-0 w-full z-20 pb-safe">
+            <div class="flex justify-between items-center px-6 py-2">
+                <!-- 홈 탭 -->
+                <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center p-2 text-primary" id="nav-home">
+                    <i class="fa-solid fa-house text-xl mb-1"></i>
+                    <span class="text-[10px] font-medium">홈</span>
+                </button>
+                
+                <!-- 지도 탭 (UI 디자인용, 기능 미구현) -->
+                <button class="nav-btn flex flex-col items-center p-2 text-gray-400 hover:text-gray-600 transition">
+                    <i class="fa-solid fa-map-location-dot text-xl mb-1"></i>
+                    <span class="text-[10px] font-medium">지도</span>
+                </button>
+                
+                <!-- 채팅 탭 (UI 디자인용, 기능 미구현) -->
+                <button class="nav-btn flex flex-col items-center p-2 text-gray-400 hover:text-gray-600 transition relative">
+                    <i class="fa-regular fa-comment-dots text-xl mb-1"></i>
+                    <span class="text-[10px] font-medium">채팅</span>
+                    <span class="absolute top-1.5 right-1.5 bg-red-500 w-2 h-2 rounded-full"></span>
+                </button>
+                
+                <!-- 내 정보 탭 -->
+                <button onclick="switchTab('profile')" class="nav-btn flex flex-col items-center p-2 text-gray-400" id="nav-profile">
+                    <i class="fa-regular fa-user text-xl mb-1"></i>
+                    <span class="text-[10px] font-medium">내정보</span>
+                </button>
+            </div>
+            <!-- 아이폰 등 하단 여백 확보용 -->
+            <div class="h-2"></div> 
+        </nav>
+
+    </div>
+
+    <!-- 탭 전환 스크립트 -->
+    <script>
+        function switchTab(tabId) {
+            // 모든 뷰 숨기기
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // 선택된 뷰 보이기
+            document.getElementById(tabId + '-view').classList.remove('hidden');
+
+            // 네비게이션 버튼 색상 리셋 (전부 회색으로)
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('text-primary');
+                el.classList.add('text-gray-400');
+                
+                // 선택되지 않은 아이콘은 outline (regular)으로 변경 로직 (선택사항이나 심미성을 위해 추가)
+                const icon = el.querySelector('i');
+                if(icon.classList.contains('fa-house') && tabId !== 'home') {
+                    // 예시 생략: 간단한 색상 전환만 구현
+                }
+            });
+            
+            // 선택된 탭 초록색으로 활성화
+            const activeNav = document.getElementById('nav-' + tabId);
+            activeNav.classList.remove('text-gray-400');
+            activeNav.classList.add('text-primary');
+            
+            // 스크롤 상단으로 이동
+            document.querySelector('main').scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
